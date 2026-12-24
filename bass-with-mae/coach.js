@@ -13,7 +13,7 @@ for(const course of courses){
  steps.push(...course.steps)
 }
 const scripts=steps.map(s=>s.text),clips=steps.map(s=>s.audio)
-const targets=steps.map(s=>s.notes?.trim().split(/\s+/).map(n=>codes[n]))
+const targets=steps.map(s=>s.stringIndex!=null?[0,1,2,3].map(n=>s.stringIndex+10*n):s.notes?.trim().split(/\s+/).map(n=>codes[n]))
 function mode(){return steps[stage].mode}
 const pick=$('#course'),action=$('#action'),bar=$('#meter'),say=$('#say'),key='maePractice1'
 let saved={}
@@ -40,7 +40,7 @@ function save(){
  const bookmark=finished&&stage<steps.length-1?stage+1:stage
  const index=starts.findLastIndex(n=>n<=bookmark)
  try{localStorage.setItem(key,JSON.stringify({id:ids[index],offset:bookmark-starts[index],completed:[...done].map(i=>ids[i])}))}catch{}
- pick.innerHTML=names.map((name,i)=>'<option value="'+i+'">'+(done.has(i)?'✓ ':'')+String(i+1).padStart(2,'0')+'  ·  '+name.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</option>').join('')
+ pick.innerHTML=names.map((name,i)=>'<option value="'+i+'">'+(done.has(i)?'✓ ':'')+(ids[i]==='finger-placement'?'04B':String(i+1-Number(ids.slice(0,i).includes('finger-placement'))).padStart(2,'0'))+'  ·  '+name.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</option>').join('')
  const split=ids.indexOf('pulse')
  if(split>0){
   const items=Array.from(pick.options)
@@ -94,13 +94,40 @@ demo.rel='noopener'
 demo.style.color='#ffda8e'
 demo.onclick=()=>voice.pause()
 say.before(demo)
+const hand=$('#handMap'),repeat=$('#repeatRun'),lap=$('#lap')
+let round=0
+const fingers=['Open','1 · Index','2 · Middle','4 · Pinky']
+function drawHand(){
+ hand.replaceChildren()
+ const rows=steps.filter(s=>s.stringIndex!=null)
+ for(let n=0;n<4;n++){
+  const label=document.createElement('span')
+  label.textContent=fingers[n]
+  hand.append(label)
+  for(const row of rows){
+   const btn=document.createElement('button'),i=row.stringIndex
+   btn.textContent=row.notes.split(' ')[n]
+   btn.setAttribute('aria-label',labels[i]+' string, '+btn.textContent+', '+fingers[n])
+   btn.setAttribute('aria-current',String(ready&&!finished&&steps[stage]===row&&count===n))
+   btn.onclick=()=>pluck(i,n)
+   hand.append(btn)
+  }
+ }
+}
 function target(){
  const t=targets[stage][count],i=t%10,n=Math.floor(t/10)
  clearTargets()
  if(steps[stage].hint){
   if(!n)guideString(i,'pluck')
   if(!n)pads.children[i].classList.add('target')
-  else{position($('#pin'),cue(33+n));$('#pin').hidden=false}
+  else{position(pin,cue(28+i*5+n));pin.hidden=false}
+ }
+ if(steps[stage].stringIndex!=null){
+  drawHand()
+  const name=steps[stage].notes.split(' ')[n]
+  pin.textContent=name
+  tip.textContent=labels[i]+' string · '+name+' · '+fingers[n]+' · Play or tap the marked note.'
+  return
  }
  tip.textContent=steps[stage].prompt+' · '+count+' / '+targets[stage].length
 }
@@ -113,6 +140,10 @@ function show(k,begin=true){
  tip.textContent='Use the round buttons or number keys 1–4.'
  talk.textContent=begin?'Replay':(k===starts[lesson()]?'▶ Begin':'▶ Resume')
  $('#countChoice').lastChild.textContent=chart()?' Spoken count 1–4':' Count 1–4 instead of note calls'
+ hand.hidden=steps[k].stringIndex==null
+ if(!hand.hidden)drawHand()
+ $('#repeatBox').hidden=!mode()
+ lap.textContent=''
  demo.hidden=!steps[k].demo
  if(steps[k].demo){
   tip.textContent='Use Listen to me or confirm each set yourself.'
@@ -146,7 +177,7 @@ function show(k,begin=true){
  if(clips[k])speak();else talk.hidden=true
 }
 function complete(){
- stop();finished=true;done.add(lesson());save();$('#topic').textContent=done.size+' of '+names.length+' complete'
+ stop();finished=true;hand.hidden=true;$('#repeatBox').hidden=true;done.add(lesson());save();$('#topic').textContent=done.size+' of '+names.length+' complete'
  say.textContent=courses[lesson()].finish;talk.hidden=false
  if(!mode())tip.textContent='Lesson complete'
  bar.textContent='';talk.textContent='Repeat';action.hidden=false;action.textContent=mode()==='piano'&&stage===steps.length-1?'Free play':stage===steps.length-1?(steps[stage].demo?'Easy Street':'Review course'):'Start next lesson'
@@ -176,7 +207,14 @@ function tick(){
  if((mode()==='piano'&&bed.ended)||t>=(mode()==='pulse'?12:4+(steps[stage].beatsPerNote||4)*total)){
   stop();talk.hidden=false;talk.textContent=chart()?'Show intro':'Replay';action.textContent='Try again'
   tip.textContent=score.size+' / '+total+' on time · '+(attempts-score.size)+' extra'
-  if(score.size>=total*.75&&attempts-score.size<=2)complete()
+  const pass=score.size>=total*.75&&attempts-score.size<=2
+  if(repeat.checked){
+   if(pass){done.add(lesson());save()}
+   lap.textContent='Round '+round+' · '+tip.textContent
+   startRound()
+   return
+  }
+  if(pass)complete()
   else tip.textContent+=' · Aim for '+Math.ceil(total*.75)+' with at most two extras.'
   return
  }
@@ -225,6 +263,11 @@ action.onclick=async()=>{
   return
  }
  if(running)return cancelRun()
+ round=0;lap.textContent=''
+ return startRound()
+}
+async function startRound(){
+ round++
  stop();setup();score=new Set();attempts=0;total=mode()==='pulse'?8:chart()?steps[stage].bars*4/steps[stage].beatsPerNote:(steps[stage].bars||4);previous=-1;running=true
  tip.textContent='Watch the count.';talk.hidden=true;action.textContent='Stop'
  const token=runId, counting=guided()&&countVoice.checked
@@ -240,7 +283,7 @@ action.onclick=async()=>{
   if(token!==runId)return
  }
  origin=performance.now()
- if(mode()==='piano'){bed.src=chart()?tracks[steps[stage].track]:counting?tracks[1]:steps[stage].backing||tracks[1];bed.defaultPlaybackRate=bed.playbackRate=steps[stage].beatSeconds||1;bed.onended=()=>{if(running&&elapsed()>=total*(steps[stage].beatsPerNote||4)+3.95){cancelAnimationFrame(frameId);tick()}};bed.play().catch(()=>{if(token===runId&&running){cancelRun();tip.textContent='Piano unavailable. Try restarting.'}})}
+ if(mode()==='piano'){bed.src=chart()?tracks[steps[stage].track]:counting?tracks[1]:steps[stage].backing||tracks[1];bed.defaultPlaybackRate=bed.playbackRate=steps[stage].beatSeconds||1;bed.load();bed.onended=()=>{if(token===runId&&running&&elapsed()>=total*(steps[stage].beatsPerNote||4)+3.95){cancelAnimationFrame(frameId);tick()}};bed.play().catch(()=>{if(token===runId&&running){cancelRun();tip.textContent='Piano unavailable. Try restarting.'}})}
  tick()
 }
 window.assess=(i,n,lag=0)=>{
@@ -259,6 +302,7 @@ window.assess=(i,n,lag=0)=>{
  }
  const t=targets[stage][count]
  if(i+10*n!==t){
+ if(steps[stage].stringIndex!=null){tip.textContent='Try '+steps[stage].notes.split(' ')[count]+' on '+labels[t%10]+' · '+fingers[count];return}
  tip.textContent=targets[stage].some(v=>v>=10)?'Try '+steps[stage].notes.trim().split(/\s+/)[count]+' next.':n?'Try an open string.':'You played '+labels[i]+'. Try a '+(i<t?'higher':'lower')+' string.'
  return
  }
