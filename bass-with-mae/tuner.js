@@ -28,7 +28,7 @@ function detect(samples,rate){
  const k=peaks.find(i=>r[i]>=Math.max(.8,best-.035))
  if(!k)return 0
  const hz=fs/(k+.5*(r[k-1]-r[k+1])/(r[k-1]+r[k+1]-2*r[k]))
- return hz>=34&&hz<=116?hz:0
+ return hz>=34&&hz<=122?hz:0
 }
 const strings=[28,33,38,43].map(m=>440*2**((m-69)/12))
 const cents=(hz,i)=>1200*Math.log2(hz/strings[i])
@@ -136,7 +136,7 @@ function listenFrame(hz,data,rate){
  lastLevel=level
  if(!hz){candidate=-1;return}
  const midi=Math.round(69+12*Math.log2(hz/440))
- if(midi<28||midi>43||midi===lastNote){candidate=-1;return}
+ if(midi<28||midi>46||midi===lastNote){candidate=-1;return}
  if(candidate!==midi){candidate=midi;repeats=1;return}
  if(++repeats!==2||now-lastHit<260){if(repeats===2)repeats=1;return}
  lastNote=midi;lastHit=now
