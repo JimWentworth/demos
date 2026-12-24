@@ -49,10 +49,10 @@ function switchMode(on){
  confirmed.clear()
  buttons.forEach(b=>b.classList.remove('verified'))
  check.setAttribute('aria-pressed',String(on))
- check.textContent=on?'Return to manual':'Check all strings'
+ check.textContent=on?'Single string':'Check all strings'
  el('tuneTitle').textContent=on?'Open string check':'Upright bass tuner'
  panel.querySelector('p').textContent=on?'Pluck E, A, D and G in any order. Mute each before the next. A check means the pitch held within 5 cents.':'Tap a note to hear it. Start listening, then pluck your open string.'
- if(on)reset('Pluck any open string')
+ if(on)reset(stream?'Pluck any open string':'Start listening to check all four')
  else choose(selected)
 }
 check.onclick=()=>{
@@ -114,8 +114,39 @@ function choose(i){
  reset(stream?'Pluck the selected string':'Microphone off')
 }
 buttons.forEach((b,i)=>b.onclick=()=>listenToString(i))
+let practice=false,lastNote=-1,lastLevel=0,candidate=-1,repeats=0,attack=0,lastHit=-1000
+const heard=el('heard'),listen=el('listenBass')
+function practiceState(on){
+ practice=on
+ listen.textContent=on?'Stop mic':'Listen to me'
+ listen.setAttribute('aria-pressed',String(on))
+ heard.textContent=on?'Mic on · Use headphones':''
+ lastNote=candidate=-1
+ repeats=lastLevel=0
+}
+function listenFrame(hz,data,rate){
+ const now=performance.now()
+ if(now<quietUntil)return
+ let power=0
+ const len=Math.round(rate*.055)
+ for(let i=data.length-len;i<data.length;i++)power+=data[i]*data[i]
+ const level=Math.sqrt(power/len)
+ if(level<.00065){lastNote=candidate=-1;lastLevel=level;return}
+ if(level>lastLevel*2.1&&now-lastHit>340){lastNote=candidate=-1;attack=now}
+ lastLevel=level
+ if(!hz){candidate=-1;return}
+ const midi=Math.round(69+12*Math.log2(hz/440))
+ if(midi<28||midi>43||midi===lastNote){candidate=-1;return}
+ if(candidate!==midi){candidate=midi;repeats=1;return}
+ if(++repeats!==2||now-lastHit<260){if(repeats===2)repeats=1;return}
+ lastNote=midi;lastHit=now
+ const note=cue(midi)
+ heard.textContent='Mic on · Heard '+note.name+' · '+hz.toFixed(1)+' Hz'
+ mark(note.i,note.n)
+ window.assess?.(note.i,note.n,now-attack<320?(now-attack+40)/1000:.17)
+}
 function stop(message='Microphone off'){
- if(auto)switchMode(false)
+ if(practice){practiceState(false);heard.textContent=message}
  token++
  clearInterval(timer)
  stream?.getTracks().forEach(t=>t.stop())
@@ -165,9 +196,10 @@ mic.onclick=async()=>{
  if(context){stop();return}
  const id=++token
  try{
-  if(!navigator.mediaDevices?.getUserMedia){reset('Open this page in a browser over HTTPS to use the mic.');return}
+  if(!navigator.mediaDevices?.getUserMedia){stop('Open this page in a browser over HTTPS to use the mic.');return}
   context=new AudioContext()
   mic.textContent='Cancel'
+  if(practice)heard.textContent='Allow microphone access'
   reset('Allow microphone access in your browser')
   await context.resume()
   if(id!==token)return
@@ -181,17 +213,24 @@ mic.onclick=async()=>{
   context.createMediaStreamSource(stream).connect(analyser)
   mic.textContent='Stop listening'
   reset(auto?'Pluck any open string':'Pluck the selected string')
-  timer=setInterval(()=>{analyser.getFloatTimeDomainData(data);update(detect(data,rate))},80)
+  if(practice)practiceState(true)
+  timer=setInterval(()=>{
+   analyser.getFloatTimeDomainData(data)
+   const hz=detect(data,rate)
+   if(practice)listenFrame(hz,data,rate)
+   else update(hz)
+  },80)
  }catch(e){
   if(token===id)stop(e.name==='NotAllowedError'?'Allow microphone access in site settings and retry.':'Check your microphone connection and try again.')
  }
 }
-function close(){
+function close(keep=false){
  if(panel.hidden)return
- stop()
+ if(!keep)stop()
+ switchMode(false)
  reference?.stop()
  reference=null
- quietUntil=0
+ quietUntil=performance.now()+350
  window.tuneString=null
  room.classList.remove('tuning')
  panel.hidden=true
@@ -202,6 +241,7 @@ function close(){
 }
 el('openTuner').onclick=()=>{
  if(!panel.hidden)return close()
+ if(practice)stop()
  document.dispatchEvent(new Event('tuning'))
  piano.pause()
  voices.forEach((v,i)=>mute(i))
@@ -211,14 +251,27 @@ el('openTuner').onclick=()=>{
  window.tuneString=listenToString
  mae.scrollTop=0
  el('openTuner').textContent='Exit tuner'
- choose(selected)
+ switchMode(true)
  layout()
- buttons[selected].focus({preventScroll:true})
+ mic.focus({preventScroll:true})
 }
-el('closeTuner').onclick=close
+el('closeTuner').onclick=()=>close()
+el('lessonTune').onclick=()=>el('openTuner').click()
+window.endPracticeMic=()=>{if(practice)stop()}
+listen.onclick=()=>{
+ if(practice)return stop()
+ practiceState(true)
+ mic.click()
+}
+el('withBass').onclick=()=>{
+ if(!room.classList.contains('training'))el('meet').click()
+ close(true)
+ practiceState(true)
+ if(!context)mic.click()
+}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
 window.addEventListener('pagehide',()=>stop())
 choose(1)
-if(location.hash==='#tuner')el('openTuner').click()
+el('openTuner').click()
 })()
