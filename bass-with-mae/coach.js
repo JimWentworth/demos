@@ -241,6 +241,7 @@ window.assess=(i,n)=>{
 }
 $('#leave').onclick=()=>{stop();room.classList.remove('training');refresh()}
 $('#meet').onclick=()=>{piano.pause();$('details').open=false;room.classList.add('training');show(stage,false)}
+document.addEventListener('tuning',()=>{if(running)cancelRun();voice.pause()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(running)cancelRun();voice.pause()}})
 new ResizeObserver(()=>{if((guided()||steps[stage].demo)&&!pin.hidden)position(pin,cue(28+5*labels.indexOf(pin.textContent)));if(ready&&!finished&&!mode()&&targets[stage][count]>=10)target()}).observe(canvas)
 // Four isolated spoken numbers, one second per word, from Sound.
