@@ -1,0 +1,15 @@
+{
+  "title": "Back Porch Blues · Open strings",
+  "intro": "Start with four counts. Pluck D on one and A on three. Follow the changing strings for one 12-bar chorus at 60 BPM.",
+  "finish": "You played a full chorus. Repeat with the count off, or try Free play at 75 BPM.",
+  "steps": [
+    {
+      "mode": "piano",
+      "track": 0,
+      "bars": 12,
+      "beatSeconds": 0.8,
+      "beatsPerNote": 2,
+      "text": "Pluck on one and three. On two and four, let the note ring and look for the next mint marker."
+    }
+  ]
+}
