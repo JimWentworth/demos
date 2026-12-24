@@ -1,7 +1,8 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>The Upright Bass</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0c0604;color:#ffe7ba;display:grid;place-items:center;height:100dvh;overflow:hidden;font:16px Georgia,serif}
-main{width:min(100vw,177.68dvh);aspect-ratio:1672/941;position:relative;container-type:inline-size;background:linear-gradient(90deg,#10030188,transparent 30% 70%,#10030133),linear-gradient(0deg,#0d0401ad,transparent 28%),url(images/bass.webp) center/cover}
+main{width:min(100vw,177.68dvh);aspect-ratio:1672/941;position:relative;container-type:inline-size;isolation:isolate}
+main::before{content:'';position:absolute;inset:0;z-index:-1;transform:scaleX(-1);background:linear-gradient(90deg,#10030188,transparent 30% 70%,#10030133),linear-gradient(0deg,#0d0401ad,transparent 28%),url(images/bass.webp) center/cover}
 canvas{width:100%;height:100%;position:absolute;touch-action:none}
 header,section,aside{position:absolute;text-shadow:0 2px 6px #100200}
 header{top:9%;left:4%}small,summary{font:600 1cqw Arial;letter-spacing:.2em;text-transform:uppercase;color:#e7b66c}h1{font:italic 4.55cqw/.95 Georgia;margin:1cqw 0}
@@ -32,9 +33,9 @@ details{font:1.22cqw/1.45 Georgia;max-width:21cqw}summary{cursor:pointer}details
 <main><canvas aria-label="Play the four strings. Move down the fingerboard to raise the pitch."></canvas>
 <div id=guide hidden><div><small>Play now</small><b></b><em></em></div><span id=after></span><span id=now></span></div><header><small>Frenchmen St.</small><h1>Upright<br>Bass</h1><button id="openTuner" aria-haspopup="dialog">Tune bass</button></header><output></output>
 <aside><small id=lesson>12-bar blues · 75 BPM</small><select aria-label="Piano accompaniment"><option>Back Porch Blues</option><option>Easy Street · D &amp; A</option><option>Frenchmen Street Rag</option><option>Lamplight Waltz</option><option>Marigny Boogie</option><option>Midnight on Royal</option></select><button id=play aria-label="Play piano">▶</button><select id=follow aria-label="Practice mode"><option>Solo</option><option selected>Guide</option><option>Guide + bass</option></select><button id=slow aria-pressed=false>Slow down</button></aside>
-<section><small>Open strings</small><div id=pads></div><details><summary>How to play</summary>
+<section><small>Player view · Open strings</small><div id=pads></div><details><summary>How to play</summary>
 <p>Choose Guide + bass to hear each marked note. Switch to Guide to play it yourself, or Solo to hide the cues.</p><p>Midnight on Royal · Follow the piano on beats 1 and 3. Watch for B and C on the A string near the turnaround.</p><p>Back Porch Blues · Play the root on 1 and the fifth on 3. D7 uses D–A, G7 uses G–D, and A7 uses A–E. All four strings are open.</p><p>Easy Street · Count four clicks, then play D on beat one. Let it ring for four beats. Switch to A for four beats and repeat. Use keys 3 and 2.</p><p>Play the gold note on the marked string. Blue shows the next position. For open notes, pluck below the fingerboard. Slow down for practice.</p><p>Pluck near the bridge for open strings. Tap the black fingerboard for higher notes, or drag down to climb. Sweep across the strings to strum.</p>
-<b>1 2 3 4</b> · Open strings<br><b>A W S E D F T G Y H U J K</b> · Chromatic scale from E<br><b>Space</b> · Dampen strings<br><b>Esc</b> · Close this guide</details></section><style>
+<b>1 G · 2 D · 3 A · 4 E</b> · Player view<br><b>A W S E D F T G Y H U J K</b> · Chromatic scale from E<br><b>Space</b> · Dampen strings<br><b>Esc</b> · Close this guide</details></section><style>
 #mae,#meet{position:absolute;right:3%;z-index:3}
 #meet{top:2%;font:italic 1.6cqw Georgia;color:#ffdb94}
 .training :is(aside,output,#guide,details,#meet),main:not(.training) #mae{display:none!important}
@@ -75,7 +76,8 @@ details{font:1.22cqw/1.45 Georgia;max-width:21cqw}summary{cursor:pointer}details
 #countChoice input{accent-color:#ffce80}
 @media(max-aspect-ratio:1/1){#mae{max-height:62%;width:42%}#mae figure{height:20cqw}}
 </style><span id="pin" hidden></span><div id="mae"><figure><figcaption>Mae Ellis</figcaption></figure><article>
-<select id="course" aria-label="Choose lesson"></select>
+<div id="sessionTools"><button id="lessonTune">Tune</button><button id="listenBass" aria-pressed="false">Listen to me</button></div>
+<div id="heard" role="status"></div><select id="course" aria-label="Choose lesson"></select>
 <nav id="lessonNav" aria-label="Lesson navigation">
 <button id="prevLesson" disabled>← Previous</button>
 <button id="nextLesson" disabled>Next lesson →</button>
@@ -123,6 +125,12 @@ main.tuning #mae figure{height:12cqw}
 #mae #checkStrings{margin-top:.6em;font-size:.9em}
 #tunePanel .verified::after{content:'✓';font-size:.72em}
 .tuning:has(#tunePanel.matched) .tuneLabel.active{background:#9ce1ce;box-shadow:0 0 16px #9ce1ce}
+#sessionTools{display:flex;justify-content:space-between;margin-bottom:.5em}
+#heard{color:#9ce1ce;font:600 max(12px,1cqw) system-ui}
+#mae #listenBass[aria-pressed=true]{color:#140d08;background:#9ce1ce}
+#pads,#tunePanel .strings{flex-direction:row-reverse;justify-content:flex-end}
+#pads button::after{content:attr(data-key);display:block;font:600 .65em system-ui}
+#mae #withBass{display:block;margin:.6em auto}
 #tuneStatus{font-weight:600;min-height:2.9em}
 #tunePanel .privacy{font-size:13px;color:#ddc3a6;margin-bottom:0}
 </style>
@@ -134,7 +142,7 @@ main.tuning #mae figure{height:12cqw}
 <div class="scale"><span id="needle" hidden></span></div>
 <div class="labels"><span>−50 · Flat</span><span>0</span><span>Sharp · +50</span></div>
 <p role="status" id="tuneStatus"></p>
-<button id="micSwitch">Start listening</button> <button id="closeTuner">Done</button>
-<p class="privacy">Audio stays in this browser. Closing the tuner stops the microphone. Reference pitch A4 = 440 Hz.</p>
+<button id="micSwitch">Start listening</button> <button id="closeTuner">Continue</button>
+<button id="withBass">Practice with mic</button><p class="privacy">Audio stays in this browser. Continue turns the mic off. Use headphones for mic practice. Reference pitch A4 = 440 Hz.</p>
 </div>
-<script src="player.js?v=refs1"></script><script src="coach.js?v=tune1"></script><script src="tuner.js?v=auto2"></script></html>
+<script src="player.js?v=playerView1"></script><script src="coach.js?v=playerView1"></script><script src="tuner.js?v=playerView1"></script></html>
