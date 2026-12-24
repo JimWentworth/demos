@@ -1,0 +1,18 @@
+{
+  "title": "Midnight on Royal · First stopped notes",
+  "intro": "A new 12-bar blues at 60 BPM. Count four, then start on open G. Pluck on one and three. Look for C in bar 5 and B in bar 8.",
+  "finish": "You finished Midnight on Royal. Try another round and listen for a clean release from C back to open G.",
+  "steps": [
+    {
+      "mode": "piano",
+      "track": 5,
+      "bars": 12,
+      "beatSeconds": 0.6666666666666666,
+      "tempo": 60,
+      "beatsPerNote": 2,
+      "leadIn": true,
+      "handTip": "On the A string, use your middle finger for B (key G) and pinky for C (key Y). Mint prepares you. Gold means pluck.",
+      "text": "Begin with open G and D. When the marker moves up the fingerboard, press the A string at the marked spot. Release your left hand for the next open note."
+    }
+  ]
+}
