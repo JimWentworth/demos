@@ -1,0 +1,14 @@
+{
+  "title": "Coming back down",
+  "intro": "Find all four strings in reverse without the lights.",
+  "finish": "You can find the strings in both directions. Try starting on D next time.",
+  "steps": [
+    {
+      "text": "Let’s come back down. Start on the highest open string and work your way down to the lowest. Say each letter out loud before you pluck.",
+      "audio": "audio/mae5.mp3",
+      "notes": "G D A E",
+      "prompt": "High to low",
+      "hint": false
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>The Upright Bass</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c0604;color:#ffe7ba;display:grid;place-items:center;height:100dvh;overflow:hidden;font:16px Georgia,serif}
+main{width:min(100vw,177.68dvh);aspect-ratio:1672/941;position:relative;container-type:inline-size;background:linear-gradient(90deg,#10030188,transparent 30% 70%,#10030133),linear-gradient(0deg,#0d0401ad,transparent 28%),url(images/bass.webp) center/cover}
+canvas{width:100%;height:100%;position:absolute;touch-action:none}
+header,section,aside{position:absolute;text-shadow:0 2px 6px #100200}
+header{top:9%;left:4%}small,summary{font:600 1cqw Arial;letter-spacing:.2em;text-transform:uppercase;color:#e7b66c}h1{font:italic 4.55cqw/.95 Georgia;margin:1cqw 0}
+section,aside{bottom:8%}section{left:4%}aside{right:4%;text-align:right}
+button,select{background:none;color:inherit;font:inherit;border:none;cursor:pointer;padding:0}button:hover,button:focus-visible,select:hover{color:#fff7d8;text-shadow:0 0 10px #ffac51}button:active{transform:translateY(1px)}
+#pads{display:flex;gap:.68cqw;margin:1cqw 0}
+#pads button,#play{width:3.65cqw;aspect-ratio:1;border-radius:50%;border:.12cqw solid #c69350;background:radial-gradient(#482613,#190c05);box-shadow:inset 0 0 0 .23cqw #281304,inset 0 0 0 .29cqw #ab783f,0 .32cqw .6cqw #0009;font-size:1.7cqw}
+#pads .hit,#play.on{background:radial-gradient(#ffdf98,#9a5d20);color:#281000}
+#play{font:1.2cqw Arial;display:block;margin:1.2cqw 0 0 auto}
+select{display:block;text-align:right;font:italic 1.86cqw Georgia;margin-top:.65cqw;max-width:23cqw}option{color:#30180b;background:#ffedca}
+details{font:1.22cqw/1.45 Georgia;max-width:21cqw}summary{cursor:pointer}details[open]{background:#150905ed;padding:1cqw;border:1px solid #aa7135;position:absolute;bottom:0;width:21cqw}output{position:absolute;top:9%;right:5%;font:italic 4cqw Georgia;text-shadow:0 2px 6px black}
+@media(max-aspect-ratio:1/1){main{width:100vw;height:100dvh;aspect-ratio:auto;background-size:cover}header{top:4%}small,summary{font-size:2.5cqw}h1{font-size:7cqw}section,aside{bottom:4%;}#pads button,#play{width:9cqw;font-size:4cqw}select{max-width:45cqw;font-size:3.65cqw}output{font-size:8cqw;top:4%}details{width:39cqw;max-width:39cqw}details[open]{max-width:77cqw;width:77cqw;font-size:4cqw}details[open]{z-index:4;padding:4cqw}}
+@media(max-aspect-ratio:1/2){section,aside{bottom:1%}header{top:1%}}
+#guide{position:absolute;inset:0;pointer-events:none}
+#guide[hidden]{display:none}
+#guide div{position:absolute;left:4%;top:55%;text-shadow:0 2px 4px black}
+#guide b{display:block;font:italic 3cqw Georgia;color:#ffdb86}
+#guide em{font:1.3cqw Georgia;color:#abefe7}
+#guide span{position:absolute;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;font:bold max(12px,1.2cqw) Georgia;width:max(23px,2.45cqw);aspect-ratio:1;color:#361600;background:#ffdb86;box-shadow:0 0 1.3cqw #ffac31;border:2px solid ivory}
+#guide #after{color:#abefe7;background:#071715db;border-color:#abefe7;box-shadow:none;scale:.82;transform-origin:0 0}
+#guide #now:after{content:'';position:absolute;inset:-4px;border:1px solid #ffdfa1;border-radius:50%;transform:scale(var(--beat));opacity:var(--fade)}
+#guide span[hidden]{display:none!important}
+#pads .cue{border-color:#ffeaac;box-shadow:0 0 1cqw #ffb845;background:#764215}
+#follow,#slow{color:#ffdc97;font:1.1cqw Georgia;margin:1cqw 0 0 1cqw;border-bottom:1px solid currentColor}
+@media(max-aspect-ratio:1/1){#guide b{font-size:5cqw}#guide em,#follow,#slow{font-size:3cqw}#guide div{top:39%}#follow,#slow{margin-top:2cqw}}
+#follow{display:inline-block;width:auto;cursor:pointer;text-align:left;max-width:unset}details[open]{max-height:70dvh;overflow:auto}
+</style>
+<main><canvas aria-label="Play the four strings. Move down the fingerboard to raise the pitch."></canvas>
+<div id=guide hidden><div><small>Play now</small><b></b><em></em></div><span id=after></span><span id=now></span></div><header><small>Frenchmen St.</small><h1>Upright<br>Bass</h1></header><output></output>
+<aside><small id=lesson>12-bar blues · 75 BPM</small><select aria-label="Piano accompaniment"><option>Back Porch Blues</option><option>Easy Street · D &amp; A</option><option>Frenchmen Street Rag</option><option>Lamplight Waltz</option><option>Marigny Boogie</option><option>Midnight on Royal</option></select><button id=play aria-label="Play piano">▶</button><select id=follow aria-label="Practice mode"><option>Solo</option><option selected>Guide</option><option>Guide + bass</option></select><button id=slow aria-pressed=false>Slow down</button></aside>
+<section><small>Open strings</small><div id=pads></div><details><summary>How to play</summary>
+<p>Choose Guide + bass to hear each marked note. Switch to Guide to play it yourself, or Solo to hide the cues.</p><p>Midnight on Royal · Follow the piano on beats 1 and 3. Watch for B and C on the A string near the turnaround.</p><p>Back Porch Blues · Play the root on 1 and the fifth on 3. D7 uses D–A, G7 uses G–D, and A7 uses A–E. All four strings are open.</p><p>Easy Street · Count four clicks, then play D on beat one. Let it ring for four beats. Switch to A for four beats and repeat. Use keys 3 and 2.</p><p>Play the gold note on the marked string. Blue shows the next position. For open notes, pluck below the fingerboard. Slow down for practice.</p><p>Pluck near the bridge for open strings. Tap the black fingerboard for higher notes, or drag down to climb. Sweep across the strings to strum.</p>
+<b>1 2 3 4</b> · Open strings<br><b>A W S E D F T G Y H U J K</b> · Chromatic scale from E<br><b>Space</b> · Dampen strings<br><b>Esc</b> · Close this guide</details></section><style>
+#mae,#meet{position:absolute;right:3%;z-index:3}
+#meet{top:2%;font:italic 1.6cqw Georgia;color:#ffdb94}
+.training :is(aside,output,#guide,details,#meet),main:not(.training) #mae{display:none!important}
+#mae{width:29%;top:50%;transform:translateY(-50%);background:linear-gradient(145deg,#241710,#100b09);border:1px solid #987042;border-radius:1cqw;overflow:hidden;box-shadow:0 15px 50px #0009;font:1.35cqw/1.38 Georgia}
+#mae figure{margin:0;height:22cqw;background:linear-gradient(transparent 55%,#20140efc),url(images/mae.png) center 33%/cover;position:relative}
+#mae figcaption{position:absolute;bottom:2%;left:6%;font:italic 3cqw Georgia}
+#mae article{padding:1cqw 1.65cqw 1.6cqw}
+#mae p{margin:.65em 0;color:#fff0d6}
+#mae strong{display:block;font:500 1.06cqw/1.4 Arial;color:#9ce1ce;margin-bottom:1em}
+#mae button{padding:.6em 1em;border:1px solid #be935c;border-radius:3em;color:#ffd899;font:600 1cqw Arial}
+#mae #speak{background:#f3ca88;color:#251307;margin-right:.6em}
+#mae.talking figcaption:after{content:' •';color:#91ffdb;animation:pulseMae .6s infinite alternate}
+@keyframes pulseMae{to{opacity:.2}}
+.training #pads .target{box-shadow:0 0 1.5cqw #ffbc59;border-color:#fff2bb}
+@media(max-aspect-ratio:1/1){#mae{width:43%;font-size:3.1cqw;top:3%;transform:none;max-height:72%;overflow:auto}#mae figure{height:37cqw}#mae figcaption{font-size:5cqw}#mae article{padding:3cqw}#mae strong,#mae button,#meet{font-size:2.6cqw}#mae button{margin-bottom:1em}.training section{bottom:5%}}
+</style>
+<button id="meet">Lessons with Mae</button>
+<style>
+#course{display:block;width:100%;font:italic 1.8cqw Georgia;color:#ffdf9e;border-bottom:1px solid #815d37;padding:.3em 0;margin:0 0 .4em}
+#course option{color:white;background:#28170c}
+#mae{max-height:95%;overflow:auto}
+#mae figure{height:16cqw;background-position:center 32%}
+#mae button{margin:.18em;padding:.58em .85em}
+#meter{display:flex;gap:.5em;margin-bottom:.7em}
+#meter:empty{display:none}
+#meter b{flex:1;text-align:center;background:#402815;color:#dbbd95;border-radius:1em}
+#meter .lit{background:#fcce81;color:#341c0b;box-shadow:0 0 12px #e9a34688}
+#pin{pointer-events:none;position:absolute;transform:translate(-50%,-50%);background:#ffda8e;border-radius:50%;padding:.5em;color:#321c07;box-shadow:0 0 15px orange}
+@media(max-aspect-ratio:1/1){#course{font-size:3.6cqw}#mae figure{height:32cqw}#mae{right:1%;width:45%}}
+</style><span id="pin" hidden></span><div id="mae"><figure><figcaption>Mae Ellis</figcaption></figure><article>
+<select id="course" aria-label="Choose lesson"></select><small id="topic"></small><p id="say"></p><strong id="tip" aria-live="polite"></strong><div id="meter"></div><button id="action"></button> <button id="speak"></button><button id="leave">Free play</button>
+</article></div>
+</main>
+<audio loop></audio>
+<script src="player.js"></script><script src="coach.js"></script></html>

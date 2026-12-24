@@ -1,0 +1,14 @@
+{
+  "title": "Half steps",
+  "intro": "Explore the fingerboard and find your first two stopped notes.",
+  "finish": "A to B is a whole step. B♭ divides that distance into two half steps. The dark fingerboard has no frets. Your ear helps you find the pitch.",
+  "steps": [
+    {
+      "text": "The fingerboard is the dark strip under the strings. Pressing a string shortens the part that vibrates. Play open A, then move up one half step to B flat, and one more to B.",
+      "audio": "audio/mae6.mp3",
+      "notes": "A Bb B",
+      "prompt": "A → B♭ → B · keys 2, T, G",
+      "hint": true
+    }
+  ]
+}

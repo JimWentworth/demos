@@ -1,0 +1,12 @@
+{
+  "title": "Steady beat",
+  "intro": "Keep a steady pulse for eight beats at 60 BPM.",
+  "finish": "You held a steady pulse. Four beats at a time make a bar in our next tune.",
+  "steps": [
+    {
+      "text": "Let’s feel a steady beat. Count one, two, three, four. After the count in, play open D on every beat. Keep going if you miss one.",
+      "audio": "audio/mae7.mp3",
+      "mode": "pulse"
+    }
+  ]
+}

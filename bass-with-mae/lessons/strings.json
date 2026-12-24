@@ -1,0 +1,35 @@
+{
+  "title": "Meet the strings",
+  "intro": "Learn the names of the four open strings and hear how their pitches compare.",
+  "finish": "You know the open strings. Say the names again with your eyes closed.",
+  "steps": [
+    {
+      "text": "Hi, I’m Mae. A note is a sound with a name. Our four strings, from low to high, are E, A, D, and G. Try E, the lowest one.",
+      "audio": "audio/mae1.mp3",
+      "notes": "E",
+      "prompt": "Play open E · key 1",
+      "hint": true
+    },
+    {
+      "text": "That’s E. We call it an open string because you’re not pressing it against the fingerboard. Now pluck the open A. Listen for how the pitch goes up.",
+      "audio": "audio/mae2.mp3",
+      "notes": "A",
+      "prompt": "Play open A · key 2",
+      "hint": true
+    },
+    {
+      "text": "Hear the difference? Pitch is how high or low a note sounds. Find the highest open string. Try it by ear.",
+      "audio": "audio/mae3.mp3",
+      "notes": "G",
+      "prompt": "Find the highest open string",
+      "hint": false
+    },
+    {
+      "text": "That’s G. Now you’ve found both ends of the bass’s open range. Try all four on your own, from low to high.",
+      "audio": "audio/mae4.mp3",
+      "notes": "E A D G",
+      "prompt": "Low to high",
+      "hint": false
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Easy Street",
+  "intro": "Join the piano for four bars. Change strings on the first beat.",
+  "finish": "You played the opening of Easy Street. In Free play, choose Easy Street and Guide + bass. Switch to Guide when you’re ready to take over.",
+  "steps": [
+    {
+      "text": "Now let’s play with the piano. Four beats make one bar here. Play D on beat one, let it ring, then switch to A for the next bar. Keep counting through the quiet spaces.",
+      "audio": "audio/mae8.mp3",
+      "mode": "piano"
+    }
+  ]
+}
