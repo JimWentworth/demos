@@ -54,6 +54,9 @@ details{font:1.22cqw/1.45 Georgia;max-width:21cqw}summary{cursor:pointer}details
 <button id="meet">Lessons with Mae</button>
 <style>
 #course{display:block;width:100%;font:italic 1.8cqw Georgia;color:#ffdf9e;border-bottom:1px solid #815d37;padding:.3em 0;margin:0 0 .4em}
+#lessonNav{display:flex;justify-content:space-between;margin-bottom:.5em}
+#lessonNav button{margin:0;padding:.55em .7em;font-size: .82em}
+#lessonNav button:disabled{opacity:.42;cursor:default}
 #course option{color:white;background:#28170c}
 #mae{max-height:95%;overflow:auto}
 #mae figure{height:16cqw;background-position:center 32%}
@@ -65,8 +68,13 @@ details{font:1.22cqw/1.45 Georgia;max-width:21cqw}summary{cursor:pointer}details
 #pin{pointer-events:none;position:absolute;transform:translate(-50%,-50%);background:#ffda8e;border-radius:50%;padding:.5em;color:#321c07;box-shadow:0 0 15px orange}
 @media(max-aspect-ratio:1/1){#course{font-size:3.6cqw}#mae figure{height:32cqw}#mae{right:1%;width:45%}}
 </style><span id="pin" hidden></span><div id="mae"><figure><figcaption>Mae Ellis</figcaption></figure><article>
-<select id="course" aria-label="Choose lesson"></select><small id="topic"></small><p id="say"></p><strong id="tip" aria-live="polite"></strong><div id="meter"></div><button id="action"></button> <button id="speak"></button><button id="leave">Free play</button>
+<select id="course" aria-label="Choose lesson"></select>
+<nav id="lessonNav" aria-label="Lesson navigation">
+<button id="prevLesson" disabled>← Previous</button>
+<button id="nextLesson" disabled>Next lesson →</button>
+</nav>
+<small id="topic"></small><p id="say"></p><strong id="tip" aria-live="polite"></strong><div id="meter"></div><button id="action"></button> <button id="speak"></button><button id="leave">Free play</button>
 </article></div>
 </main>
 <audio loop></audio>
-<script src="player.js"></script><script src="coach.js"></script></html>
+<script src="player.js"></script><script src="coach.js?v=nav1"></script></html>
