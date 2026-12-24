@@ -24,6 +24,8 @@ function save(){
  try{localStorage.setItem(key,JSON.stringify({stage:finished&&stage<steps.length-1?stage+1:stage,done:[...done]}))}catch{}
  pick.innerHTML=names.map((name,i)=>'<option value="'+i+'">'+(done.has(i)?'✓ ':'')+String(i+1).padStart(2,'0')+'  ·  '+name.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</option>').join('')
  pick.value=lesson()
+ $('#prevLesson').disabled=lesson()===0
+ $('#nextLesson').disabled=lesson()===starts.length-1
 }
 function clearTargets(){
  Array.from(pads.children).forEach(b=>b.classList.remove('target'))
@@ -66,7 +68,7 @@ function complete(){
  stop();finished=true;done.add(lesson());save();$('#topic').textContent=done.size+' of '+names.length+' complete'
  say.textContent=courses[lesson()].finish;talk.hidden=false
  if(!mode())tip.textContent='Lesson complete'
- bar.textContent='';talk.textContent='Repeat';action.hidden=false;action.textContent=mode()==='piano'&&stage===steps.length-1?'Free play':stage===steps.length-1?'Review course':'Next lesson'
+ bar.textContent='';talk.textContent='Repeat';action.hidden=false;action.textContent=mode()==='piano'&&stage===steps.length-1?'Free play':stage===steps.length-1?'Review course':'Start next lesson'
 }
 talk.onclick=()=>{
  setup()
@@ -76,7 +78,14 @@ talk.onclick=()=>{
  else if(voice.ended||voice.error)speak()
  else voice.play().catch(()=>speak())
 }
-pick.onchange=()=>{show(starts[+pick.value],false);pick.blur()}
+function chooseLesson(index){
+ if(index<0||index>=starts.length)return
+ show(starts[index],false)
+ $('#mae').scrollTop=0
+}
+pick.onchange=()=>{chooseLesson(+pick.value);pick.blur()}
+$('#prevLesson').onclick=()=>chooseLesson(lesson()-1)
+$('#nextLesson').onclick=()=>chooseLesson(lesson()+1)
 function elapsed(){return mode()==='piano'?bed.currentTime:(performance.now()-origin)/1000}
 function tick(){
  if(!running)return
@@ -141,6 +150,7 @@ $('#leave').onclick=()=>{stop();room.classList.remove('training');refresh()}
 $('#meet').onclick=()=>{piano.pause();$('details').open=false;room.classList.add('training');show(stage,false)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(running)cancelRun();voice.pause()}})
 new ResizeObserver(()=>{if(ready&&!finished&&!mode()&&targets[stage][count]>=10)target()}).observe(canvas)
-if(location.hash==='#call-along'&&ids.includes('call-along'))stage=starts[ids.indexOf('call-along')]
+const linkedLesson=ids.indexOf(location.hash.slice(1))
+if(linkedLesson>=0)stage=starts[linkedLesson]
 $('#meet').click()
 })().catch(err=>{console.error(err);$('#meet').textContent='Lessons unavailable · Reload';$('#meet').onclick=()=>location.reload()})
