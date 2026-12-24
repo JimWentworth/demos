@@ -73,7 +73,13 @@ details{font:1.22cqw/1.45 Georgia;max-width:21cqw}summary{cursor:pointer}details
 #pin.ring{background:#eee3ce;opacity:.72;box-shadow:none}
 #pin.pluck{outline:3px solid white;box-shadow:0 0 22px gold}
 #countChoice{font:inherit;color:#ffdf9e}
-#countChoice input{accent-color:#ffce80}
+#repeatBox{margin:.45em 0;color:#ffda93}
+#lap{font:500 .86em system-ui;color:#9ce1ce}
+#handMap:not([hidden]){display:grid;grid-template-columns:2fr repeat(4,1fr);gap:.24em;align-items:center;font:500 .88em system-ui;margin:.6em 0}
+#mae #handMap button{padding:.32em 0;margin:0;font:inherit;border-radius:.35em}
+#handMap button[aria-current=true]{background:#ffda93;color:#301606}
+#mae:has(#handMap:not([hidden])) figure{height:7cqw}
+#repeatRun,#countChoice input{accent-color:#ffce80}
 @media(max-aspect-ratio:1/1){#mae{max-height:62%;width:42%}#mae figure{height:20cqw}}
 </style><span id="pin" hidden></span><div id="mae"><figure><figcaption>Mae Ellis</figcaption></figure><article>
 <div id="sessionTools"><button id="lessonTune">Tune</button><button id="listenBass" aria-pressed="false">Listen to me</button></div>
@@ -82,7 +88,7 @@ details{font:1.22cqw/1.45 Georgia;max-width:21cqw}summary{cursor:pointer}details
 <button id="prevLesson" disabled>← Previous</button>
 <button id="nextLesson" disabled>Next lesson →</button>
 </nav>
-<small id="topic"></small><p id="say"></p><strong id="tip" aria-live="polite"></strong><label id="countChoice" hidden><input type="checkbox" id="countVoice" checked> Count 1–4 instead of note calls</label><div id="meter"></div><button id="action"></button> <button id="speak"></button><button id="leave">Free play</button>
+<small id="topic"></small><p id="say"></p><strong id="tip" aria-live="polite"></strong><div id="handMap" hidden></div><div id="repeatBox" hidden><label><input type="checkbox" id="repeatRun"> Loop practice</label> <span id="lap"></span></div><label id="countChoice" hidden><input type="checkbox" id="countVoice" checked> Count 1–4 instead of note calls</label><div id="meter"></div><button id="action"></button> <button id="speak"></button><button id="leave">Free play</button>
 </article></div>
 </main>
 <audio loop></audio>
@@ -145,4 +151,4 @@ main.tuning #mae figure{height:12cqw}
 <button id="micSwitch">Start listening</button> <button id="closeTuner">Continue</button>
 <button id="withBass">Practice with mic</button><p class="privacy">Audio stays in this browser. Continue turns the mic off. Use headphones for mic practice. Reference pitch A4 = 440 Hz.</p>
 </div>
-<script src="player.js?v=playerView1"></script><script src="coach.js?v=playerView1"></script><script src="tuner.js?v=playerView1"></script></html>
+<script src="player.js?v=halfLoop1"></script><script src="coach.js?v=halfLoop1"></script><script src="tuner.js?v=halfLoop1"></script></html>
