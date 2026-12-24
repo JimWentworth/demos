@@ -1,0 +1,16 @@
+{
+  "title": "Back Porch Blues · 66 BPM",
+  "intro": "Same 12 bars, six beats per minute faster. Start on D after the count. Keep the plucks light on one and three.",
+  "finish": "You kept up at 66 BPM. Try another pass with the spoken count off and listen for the piano’s pulse.",
+  "steps": [
+    {
+      "mode": "piano",
+      "track": 0,
+      "bars": 12,
+      "beatSeconds": 0.8,
+      "beatsPerNote": 2,
+      "text": "At 66 BPM, use beats two and four to prepare your next string. Keep your hand relaxed when you cross to G in bar five.",
+      "tempo": 66
+    }
+  ]
+}
