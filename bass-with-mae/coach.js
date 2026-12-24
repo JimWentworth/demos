@@ -59,14 +59,14 @@ function show(k,begin=true){
  talk.textContent=begin?'Replay':(k===starts[lesson()]?'▶ Begin':'▶ Resume')
  if(!begin)return
  if(!mode())target()
- else tip.textContent=mode()==='pulse'?'Count four flashes. Then tap D (3) eight times.':'Count four clicks. Play D (3), A (2), D, A on the downbeats.'
+ else tip.textContent=mode()==='pulse'?'Count four flashes. Then tap D (3) eight times.':steps[k].backing?'Hear the name on 4. Pluck on 1.':'Count four clicks. Play D (3), A (2), D, A on the downbeats.'
  if(clips[k])speak();else talk.hidden=true
 }
 function complete(){
  stop();finished=true;done.add(lesson());save();$('#topic').textContent=done.size+' of '+names.length+' complete'
  say.textContent=courses[lesson()].finish;talk.hidden=false
  if(!mode())tip.textContent='Lesson complete'
- bar.textContent='';talk.textContent='Repeat';action.hidden=false;action.textContent=mode()==='piano'?'Play full song':stage===steps.length-1?'Review course':'Next lesson'
+ bar.textContent='';talk.textContent='Repeat';action.hidden=false;action.textContent=mode()==='piano'&&stage===steps.length-1?'Free play':stage===steps.length-1?'Review course':'Next lesson'
 }
 talk.onclick=()=>{
  setup()
@@ -81,7 +81,7 @@ function elapsed(){return mode()==='piano'?bed.currentTime:(performance.now()-or
 function tick(){
  if(!running)return
  const t=elapsed(),beat=Math.floor(t),slot=beat%4
- if(t>=(mode()==='pulse'?12:20)){
+ if((mode()==='piano'&&bed.ended)||t>=(mode()==='pulse'?12:4+4*total)){
   stop();talk.hidden=false;talk.textContent='Replay';action.textContent='Try again'
   tip.textContent=score.size+' / '+total+' on time · '+(attempts-score.size)+' extra'
   if(score.size>=total*.75&&attempts-score.size<=2)complete()
@@ -92,7 +92,9 @@ function tick(){
   previous=beat;clearTargets()
   const i=mode()==='pulse'||beat%8<4?2:1
   bar.innerHTML=[0,1,2,3].map(v=>'<b class="'+(v===slot?'lit':'')+'">'+(v+1)+'</b>').join('')
-  say.textContent=beat<4?'Count in · Start on D after four.':mode()==='pulse'?'Play D on every beat.':(slot===0?'Pluck ':'Let it ring · ')+labels[i]+'   ·   Bar '+Math.floor(beat/4)+' of 4'
+  say.textContent=beat<4?'Count in · Start on D after four.':mode()==='pulse'?'Play D on every beat.':(slot===0?'Pluck ':'Let it ring · ')+labels[i]+'   ·   Bar '+Math.floor(beat/4)+' of '+total
+  if(steps[stage].backing&&slot===3&&beat<4*total)
+   say.textContent='Get ready · '+(beat%8===3?'D (3)':'A (2)')+' on the next beat'
   if(beat>=4&&(mode()==='pulse'||!slot))pads.children[i].classList.add('target')
  }
  frameId=requestAnimationFrame(tick)
@@ -103,14 +105,14 @@ function cancelRun(){
 }
 action.onclick=()=>{
  if(finished){
-  if(mode()!=='piano')return show((stage+1)%steps.length)
-  $('#leave').click();song.selectedIndex=1;follow.selectedIndex=2;follow.onchange();song.onchange();return
+  if(mode()!=='piano'||stage<steps.length-1)return show((stage+1)%steps.length)
+  $('#leave').click();song.selectedIndex=1;follow.selectedIndex=1;follow.onchange();song.onchange();return
  }
  if(running)return cancelRun()
- stop();setup();score=new Set();attempts=0;total=mode()==='pulse'?8:4;previous=-1;running=true
+ stop();setup();score=new Set();attempts=0;total=mode()==='pulse'?8:(steps[stage].bars||4);previous=-1;running=true
  tip.textContent='Watch the count.';talk.hidden=true;action.textContent='Stop'
  origin=performance.now()
- if(mode()==='piano'){bed.src=tracks[1];bed.play().catch(()=>{if(running){cancelRun();tip.textContent='Piano unavailable. Try restarting.'}})}
+ if(mode()==='piano'){bed.src=steps[stage].backing||tracks[1];bed.onended=()=>{if(running&&bed.currentTime>=total*4+3.95){cancelAnimationFrame(frameId);tick()}};bed.play().catch(()=>{if(running){cancelRun();tip.textContent='Piano unavailable. Try restarting.'}})}
  tick()
 }
 window.assess=(i,n)=>{
@@ -139,5 +141,6 @@ $('#leave').onclick=()=>{stop();room.classList.remove('training');refresh()}
 $('#meet').onclick=()=>{piano.pause();$('details').open=false;room.classList.add('training');show(stage,false)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(running)cancelRun();voice.pause()}})
 new ResizeObserver(()=>{if(ready&&!finished&&!mode()&&targets[stage][count]>=10)target()}).observe(canvas)
+if(location.hash==='#call-along'&&ids.includes('call-along'))stage=starts[ids.indexOf('call-along')]
 $('#meet').click()
 })().catch(err=>{console.error(err);$('#meet').textContent='Lessons unavailable · Reload';$('#meet').onclick=()=>location.reload()})

@@ -1,0 +1,14 @@
+{
+  "title": "Easy Street with Mae",
+  "intro": "Follow Mae through all 16 bars. She calls the next string one beat before you play.",
+  "finish": "Try the same tune in Free play with Guide selected. Can you keep the pulse without my voice?",
+  "steps": [
+    {
+      "text": "Let’s play Easy Street together. I’ll name the next string on beat four. Wait for beat one, then pluck. Use 3 for D and 2 for A. Let each note ring.",
+      "audio": "audio/call-intro.mp3",
+      "mode": "piano",
+      "backing": "audio/easy-calls.mp3",
+      "bars": 16
+    }
+  ]
+}
