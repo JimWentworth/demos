@@ -44,13 +44,46 @@ function reset(message){
  el('needle').hidden=true
  panel.classList.remove('matched')
 }
+const room=document.querySelector('main'),mae=el('mae')
+mae.append(panel)
+const markers=buttons.map((b,i)=>{
+ b.setAttribute('aria-label','Play open '+'EADG'[i])
+ const dot=document.createElement('span')
+ dot.className='tuneLabel'
+ dot.setAttribute('aria-hidden','true')
+ room.append(dot)
+ return dot
+})
+function layout(){
+ if(!panel.hidden)markers.forEach((dot,i)=>position(dot,cue(28+i*5)))
+}
+new ResizeObserver(layout).observe(canvas)
+let reference,quietUntil=0,scroll=0
+function listenToString(i){
+ setup()
+ reference?.stop()
+ const src=ctx.createBufferSource()
+ src.buffer=sample(28+i*5,i)
+ src.connect(out)
+ src.start()
+ src.stop(ctx.currentTime+1.8)
+ reference=src
+ quietUntil=performance.now()+2250
+ choose(i)
+ mark(i,0)
+ if(stream)reset('Reference playing · wait to pluck')
+}
 function choose(i){
+ markers.forEach((m,j)=>{
+  m.classList.toggle('active',j===i)
+  pads.children[j].classList.toggle('tuningNote',!panel.hidden&&j===i)
+ })
  selected=i
  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
  el('targetPitch').textContent='EADG'[i]+' · '+strings[i].toFixed(2)+' Hz'
  reset(stream?'Pluck the selected string':'Microphone off')
 }
-buttons.forEach((b,i)=>b.onclick=()=>choose(i))
+buttons.forEach((b,i)=>b.onclick=()=>listenToString(i))
 function stop(message='Microphone off'){
  token++
  clearInterval(timer)
@@ -62,6 +95,7 @@ function stop(message='Microphone off'){
  reset(message)
 }
 function update(hz){
+ if(performance.now()<quietUntil){reset('Reference playing · wait to pluck');return}
  if(!hz){reset('Pluck one open string');return}
  history.push(hz)
  if(history.length>5)history.shift()
@@ -108,14 +142,37 @@ mic.onclick=async()=>{
   if(token===id)stop(e.name==='NotAllowedError'?'Allow microphone access in site settings and retry.':'Check your microphone connection and try again.')
  }
 }
+function close(){
+ if(panel.hidden)return
+ stop()
+ reference?.stop()
+ reference=null
+ quietUntil=0
+ window.tuneString=null
+ room.classList.remove('tuning')
+ panel.hidden=true
+ choose(selected)
+ mae.scrollTop=scroll
+ el('openTuner').textContent='Tune bass'
+ el('openTuner').focus()
+}
 el('openTuner').onclick=()=>{
+ if(!panel.hidden)return close()
  document.dispatchEvent(new Event('tuning'))
  piano.pause()
- panel.showModal()
+ voices.forEach((v,i)=>mute(i))
+ scroll=mae.scrollTop
+ panel.hidden=false
+ room.classList.add('tuning')
+ window.tuneString=listenToString
+ mae.scrollTop=0
+ el('openTuner').textContent='Exit tuner'
+ choose(selected)
+ layout()
+ buttons[selected].focus({preventScroll:true})
 }
-el('closeTuner').onclick=()=>panel.close()
-panel.addEventListener('close',()=>stop())
-panel.addEventListener('keydown',e=>e.stopPropagation())
+el('closeTuner').onclick=close
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
 window.addEventListener('pagehide',()=>stop())
 choose(1)
