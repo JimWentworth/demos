@@ -82,8 +82,8 @@ details{font:1.22cqw/1.45 Georgia;max-width:21cqw}summary{cursor:pointer}details
 #repeatRun,#countChoice input{accent-color:#ffce80}
 @media(max-aspect-ratio:1/1){#mae{max-height:62%;width:42%}#mae figure{height:20cqw}}
 </style><span id="pin" hidden></span><div id="mae"><figure><figcaption>Mae Ellis</figcaption></figure><article>
-<div id="sessionTools"><button id="lessonTune">Tune</button><button id="listenBass" aria-pressed="false">Listen to me</button></div>
-<div id="heard" role="status"></div><select id="course" aria-label="Choose lesson"></select>
+<div id="sessionTools"><button id="lessonTune">Tune</button><button id="commands" aria-pressed="false">Voice</button><button id="listenBass" aria-pressed="false">Listen to me</button></div>
+<div id="commandStatus" role="status"></div><div id="heard" role="status"></div><select id="course" aria-label="Choose lesson"></select>
 <nav id="lessonNav" aria-label="Lesson navigation">
 <button id="prevLesson" disabled>← Previous</button>
 <button id="nextLesson" disabled>Next lesson →</button>
@@ -132,7 +132,7 @@ main.tuning #mae figure{height:12cqw}
 #tunePanel .verified::after{content:'✓';font-size:.72em}
 .tuning:has(#tunePanel.matched) .tuneLabel.active{background:#9ce1ce;box-shadow:0 0 16px #9ce1ce}
 #sessionTools{display:flex;justify-content:space-between;margin-bottom:.5em}
-#heard{color:#9ce1ce;font:600 max(12px,1cqw) system-ui}
+#commandStatus{color:#ffd28b;font:500 max(12px,1cqw) system-ui;margin-bottom:.4em}#heard{color:#9ce1ce;font:600 max(12px,1cqw) system-ui}
 #mae #listenBass[aria-pressed=true]{color:#140d08;background:#9ce1ce}
 #pads,#tunePanel .strings{flex-direction:row-reverse;justify-content:flex-end}
 #pads button::after{content:attr(data-key);display:block;font:600 .65em system-ui}
@@ -149,6 +149,6 @@ main.tuning #mae figure{height:12cqw}
 <div class="labels"><span>−50 · Flat</span><span>0</span><span>Sharp · +50</span></div>
 <p role="status" id="tuneStatus"></p>
 <button id="micSwitch">Start listening</button> <button id="closeTuner">Continue</button>
-<button id="withBass">Practice with mic</button><p class="privacy">Audio stays in this browser. Continue turns the mic off. Use headphones for mic practice. Reference pitch A4 = 440 Hz.</p>
+<button id="withBass">Practice with mic</button><p class="privacy">Bass analysis runs locally. Optional voice commands may use an online speech service. Continue turns the mic off. Use headphones for mic practice. Reference pitch A4 = 440 Hz.</p>
 </div>
-<script src="player.js?v=halfLoop1"></script><script src="coach.js?v=halfLoop1"></script><script src="tuner.js?v=halfLoop1"></script></html>
+<script src="player.js?v=halfLoop1"></script><script src="coach.js?v=voice66"></script><script src="tuner.js?v=halfLoop1"></script></html>
