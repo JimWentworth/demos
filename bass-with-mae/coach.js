@@ -157,7 +157,7 @@ function show(k,begin=true){
  if(chart()){
   $('#countChoice').hidden=false
   guideString(chartString(0),'prepare')
-  tip.textContent='Gold = pluck · Mint = get ready. Tap the string or use G (1), D (2), A (3), E (4).'
+  tip.textContent=steps[k].memoryBars?'Play from memory in bars 3–4 and 7–8. Pluck on one and three.':'Gold = pluck · Mint = get ready. Tap the string or use G (1), D (2), A (3), E (4).'
   talk.textContent=begin?'Show intro':'▶ Begin'
   action.textContent='Start practice'
   return
@@ -203,12 +203,20 @@ pick.onchange=()=>{chooseLesson(+pick.value);pick.blur()}
 $('#prevLesson').onclick=()=>chooseLesson(lesson()-1)
 $('#nextLesson').onclick=()=>chooseLesson(lesson()+1)
 function elapsed(){return mode()==='piano'?bed.currentTime/(steps[stage].beatSeconds||1):(performance.now()-origin)/1000}
+function memoryNote(j){
+ const s=steps[stage]
+ return s.memoryBars?.includes(1+Math.floor(j*s.beatsPerNote/4))
+}
 function tick(){
  if(!running||paused)return
  const t=elapsed(),beat=Math.floor(t),slot=beat%4
  if((mode()==='piano'&&bed.ended)||t>=(mode()==='pulse'?12:4+(steps[stage].beatsPerNote||4)*total)){
   stop();talk.hidden=false;talk.textContent=chart()?'Show intro':'Replay';action.textContent='Try again'
   tip.textContent=score.size+' / '+total+' on time · '+(attempts-score.size)+' extra'
+  if(steps[stage].memoryBars){
+   const test=Array.from({length:total},(_,j)=>j).filter(memoryNote)
+   tip.textContent+=' · Memory '+test.filter(j=>score.has(j)).length+' / '+test.length
+  }
   const pass=score.size>=total*.75&&attempts-score.size<=2
   if(repeat.checked){
    if(pass){done.add(lesson());save()}
@@ -228,11 +236,16 @@ function tick(){
    const j=Math.max(0,Math.floor((beat-4)/step))
    const attack=beat>=4&&(beat-4)%step===0
    const preview=beat<4||(!attack&&j+1<total)
-   const i=chartString(beat<4?0:preview?j+1:j)
+   const next=beat<4?0:preview?j+1:j
+   const i=chartString(next)
    if(countVoice.checked)countBeat(slot)
+   if(memoryNote(next)){
+    say.textContent='Bar '+Math.floor(beat/4)+' of '+steps[stage].bars+' · '+(attack?'Pluck from memory':memoryNote(j)?'Let it ring':'Next two bars from memory')
+   }else{
    guideString(i,preview?'prepare':attack?'pluck':'ring')
    if(attack)pads.children[i].classList.add('target')
    say.textContent=(beat<4?'Count in · ':('Bar '+Math.floor(beat/4)+' of '+steps[stage].bars+' · '))+(attack?'Pluck ':preview?'Get ready for ':'Let it ring · ')+labels[i]+' ('+(4-i)+')'
+   }
   }else{
   const i=mode()==='pulse'||beat%8>=4?2:1
   if(guided()||mode()==='piano'){
