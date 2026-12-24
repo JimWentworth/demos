@@ -120,6 +120,9 @@ main.tuning #mae figure{height:12cqw}
 #tunePanel .labels{display:flex;justify-content:space-between;font-size:13px;color:#e9ccaa}
 #tunePanel.matched :is(#tuneStatus,#targetPitch){color:#9ce1ce}
 #tunePanel.matched #needle{background:#9ce1ce}
+#mae #checkStrings{margin-top:.6em;font-size:.9em}
+#tunePanel .verified::after{content:'✓';font-size:.72em}
+.tuning:has(#tunePanel.matched) .tuneLabel.active{background:#9ce1ce;box-shadow:0 0 16px #9ce1ce}
 #tuneStatus{font-weight:600;min-height:2.9em}
 #tunePanel .privacy{font-size:13px;color:#ddc3a6;margin-bottom:0}
 </style>
@@ -134,4 +137,4 @@ main.tuning #mae figure{height:12cqw}
 <button id="micSwitch">Start listening</button> <button id="closeTuner">Done</button>
 <p class="privacy">Audio stays in this browser. Closing the tuner stops the microphone. Reference pitch A4 = 440 Hz.</p>
 </div>
-<script src="player.js?v=refs1"></script><script src="coach.js?v=tune1"></script><script src="tuner.js?v=refs1"></script></html>
+<script src="player.js?v=refs1"></script><script src="coach.js?v=tune1"></script><script src="tuner.js?v=auto2"></script></html>
