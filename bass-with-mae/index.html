@@ -30,7 +30,7 @@ details{font:1.22cqw/1.45 Georgia;max-width:21cqw}summary{cursor:pointer}details
 #follow{display:inline-block;width:auto;cursor:pointer;text-align:left;max-width:unset}details[open]{max-height:70dvh;overflow:auto}
 </style>
 <main><canvas aria-label="Play the four strings. Move down the fingerboard to raise the pitch."></canvas>
-<div id=guide hidden><div><small>Play now</small><b></b><em></em></div><span id=after></span><span id=now></span></div><header><small>Frenchmen St.</small><h1>Upright<br>Bass</h1></header><output></output>
+<div id=guide hidden><div><small>Play now</small><b></b><em></em></div><span id=after></span><span id=now></span></div><header><small>Frenchmen St.</small><h1>Upright<br>Bass</h1><button id="openTuner" aria-haspopup="dialog">Tune bass</button></header><output></output>
 <aside><small id=lesson>12-bar blues · 75 BPM</small><select aria-label="Piano accompaniment"><option>Back Porch Blues</option><option>Easy Street · D &amp; A</option><option>Frenchmen Street Rag</option><option>Lamplight Waltz</option><option>Marigny Boogie</option><option>Midnight on Royal</option></select><button id=play aria-label="Play piano">▶</button><select id=follow aria-label="Practice mode"><option>Solo</option><option selected>Guide</option><option>Guide + bass</option></select><button id=slow aria-pressed=false>Slow down</button></aside>
 <section><small>Open strings</small><div id=pads></div><details><summary>How to play</summary>
 <p>Choose Guide + bass to hear each marked note. Switch to Guide to play it yourself, or Solo to hide the cues.</p><p>Midnight on Royal · Follow the piano on beats 1 and 3. Watch for B and C on the A string near the turnaround.</p><p>Back Porch Blues · Play the root on 1 and the fifth on 3. D7 uses D–A, G7 uses G–D, and A7 uses A–E. All four strings are open.</p><p>Easy Street · Count four clicks, then play D on beat one. Let it ring for four beats. Switch to A for four beats and repeat. Use keys 3 and 2.</p><p>Play the gold note on the marked string. Blue shows the next position. For open notes, pluck below the fingerboard. Slow down for practice.</p><p>Pluck near the bridge for open strings. Tap the black fingerboard for higher notes, or drag down to climb. Sweep across the strings to strum.</p>
@@ -84,4 +84,34 @@ details{font:1.22cqw/1.45 Georgia;max-width:21cqw}summary{cursor:pointer}details
 </article></div>
 </main>
 <audio loop></audio>
-<script src="player.js"></script><script src="coach.js?v=pluck1"></script></html>
+<style>
+#openTuner,#tunePanel button{font:600 15px system-ui;color:#ffda93;border:1px solid #a87844;border-radius:2em;padding:9px 16px;background:#25160f}
+#tunePanel{margin:auto;width:min(94vw,440px);max-height:94dvh;overflow:auto;color:#ffedcf;background:linear-gradient(150deg,#382317,#130d09);border:1px solid #bc8b52;border-radius:20px;padding:clamp(14px,4vw,28px);text-align:center;font:15px/1.45 system-ui}
+#tunePanel::backdrop{background:#080401d9}
+#tunePanel h2{font:italic 31px Georgia;margin:0}
+#tunePanel p{margin:12px 0}
+#tunePanel .strings{display:flex;gap:7px}
+#tunePanel .strings button{flex:1;padding:10px 0;font-size:19px}
+#tunePanel [aria-pressed=true],#tunePanel #micSwitch{background:#ffd28b;color:#271306}
+#targetPitch{font:36px Georgia;margin-top:18px}
+#tuneReading{font-variant-numeric:tabular-nums;color:#ebc998}
+#tunePanel .scale{height:24px;margin:22px 4px 5px;position:relative;background:linear-gradient(90deg,transparent 45%,#95e6c666 45% 55%,transparent 55%),repeating-linear-gradient(90deg,#b59160 0 1px,transparent 1px 5%);border-bottom:1px solid #b59160}
+#needle{position:absolute;bottom:0;height:36px;width:4px;transform:translateX(-50%);background:#ffcc81;border-radius:3px}
+#tunePanel .labels{display:flex;justify-content:space-between;font-size:13px;color:#e9ccaa}
+#tunePanel.matched :is(#tuneStatus,#targetPitch){color:#9ce1ce}
+#tunePanel.matched #needle{background:#9ce1ce}
+#tuneStatus{font-weight:600;min-height:2.9em}
+#tunePanel .privacy{font-size:13px;color:#ddc3a6;margin-bottom:0}
+</style>
+<dialog id="tunePanel" aria-labelledby="tuneTitle">
+<h2 id="tuneTitle">Upright bass tuner</h2>
+<p>Choose a string and start listening. Pluck it open, mute the others and let the note ring.</p>
+<div class="strings"><button data-string="0">E</button><button data-string="1">A</button><button data-string="2">D</button><button data-string="3">G</button></div>
+<div id="targetPitch"></div><div id="tuneReading"></div>
+<div class="scale"><span id="needle" hidden></span></div>
+<div class="labels"><span>−50 · Flat</span><span>0</span><span>Sharp · +50</span></div>
+<p role="status" id="tuneStatus"></p>
+<button id="micSwitch">Start listening</button> <button id="closeTuner">Close</button>
+<p class="privacy">Audio stays in this browser. Closing the tuner stops the microphone. Reference pitch A4 = 440 Hz.</p>
+</dialog>
+<script src="player.js"></script><script src="coach.js?v=tune1"></script><script src="tuner.js"></script></html>
