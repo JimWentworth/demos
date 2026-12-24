@@ -87,7 +87,27 @@ details{font:1.22cqw/1.45 Georgia;max-width:21cqw}summary{cursor:pointer}details
 <style>
 #openTuner,#tunePanel button{font:600 15px system-ui;color:#ffda93;border:1px solid #a87844;border-radius:2em;padding:9px 16px;background:#25160f}
 #tunePanel{margin:auto;width:min(94vw,440px);max-height:94dvh;overflow:auto;color:#ffedcf;background:linear-gradient(150deg,#382317,#130d09);border:1px solid #bc8b52;border-radius:20px;padding:clamp(14px,4vw,28px);text-align:center;font:15px/1.45 system-ui}
-#tunePanel::backdrop{background:#080401d9}
+main.tuning #mae{display:block!important;max-height:96%;overflow:auto}
+main.tuning :is(article,#pin,aside,details,#meet,#guide,output){display:none!important}
+main.tuning #mae figure{height:8cqw}
+#mae #tunePanel{width:100%;border:0;padding:1em;font-size:clamp(13px,1.12cqw,17px);border-radius:0;max-height:none}
+#mae #tunePanel button{margin:0;padding:.6em;font:600 1em system-ui}
+#mae #tunePanel .strings button{font-size:1.25em}
+#mae #tunePanel p{margin:.65em 0}
+#mae #tunePanel h2{font-size:1.6em}
+#mae #targetPitch{font-size:1.8em;margin-top:.4em}
+#mae #tunePanel .privacy{font-size:.85em}
+.tuneLabel{display:none;position:absolute;pointer-events:none;transform:translate(-50%,-50%);border-radius:50%;background:#21150e;color:#ffe8bc;border:1px solid #ffd28b;width:2.55cqw;aspect-ratio:1;font:600 1.45cqw system-ui;place-items:center}
+.tuning .tuneLabel{display:grid}
+.tuneLabel.active,#pads button.tuningNote{color:#291400;background:#ffd28b;box-shadow:0 0 16px #ffb04b}
+@media(max-aspect-ratio:1/1){
+main.tuning #mae{width:49%;max-height:57%;top:1%}
+main.tuning #mae figure{height:12cqw}
+#mae #tunePanel{padding:.55em}
+#mae #tunePanel .strings{gap:3px}
+#mae #tunePanel .strings button{padding:.5em 0}
+.tuneLabel{width:4.5cqw;font-size:3cqw}
+}
 #tunePanel h2{font:italic 31px Georgia;margin:0}
 #tunePanel p{margin:12px 0}
 #tunePanel .strings{display:flex;gap:7px}
@@ -103,15 +123,15 @@ details{font:1.22cqw/1.45 Georgia;max-width:21cqw}summary{cursor:pointer}details
 #tuneStatus{font-weight:600;min-height:2.9em}
 #tunePanel .privacy{font-size:13px;color:#ddc3a6;margin-bottom:0}
 </style>
-<dialog id="tunePanel" aria-labelledby="tuneTitle">
+<div hidden id="tunePanel" aria-labelledby="tuneTitle">
 <h2 id="tuneTitle">Upright bass tuner</h2>
-<p>Choose a string and start listening. Pluck it open, mute the others and let the note ring.</p>
+<p>Tap a note to hear it. Start listening, then pluck your open string.</p>
 <div class="strings"><button data-string="0">E</button><button data-string="1">A</button><button data-string="2">D</button><button data-string="3">G</button></div>
 <div id="targetPitch"></div><div id="tuneReading"></div>
 <div class="scale"><span id="needle" hidden></span></div>
 <div class="labels"><span>−50 · Flat</span><span>0</span><span>Sharp · +50</span></div>
 <p role="status" id="tuneStatus"></p>
-<button id="micSwitch">Start listening</button> <button id="closeTuner">Close</button>
+<button id="micSwitch">Start listening</button> <button id="closeTuner">Done</button>
 <p class="privacy">Audio stays in this browser. Closing the tuner stops the microphone. Reference pitch A4 = 440 Hz.</p>
-</dialog>
-<script src="player.js"></script><script src="coach.js?v=tune1"></script><script src="tuner.js"></script></html>
+</div>
+<script src="player.js?v=refs1"></script><script src="coach.js?v=tune1"></script><script src="tuner.js?v=refs1"></script></html>
