@@ -1,0 +1,22 @@
+{
+  "title": "Back Porch Blues · Play from memory",
+  "intro": "Keep the 66 BPM pulse. In bars 3–4 and 7–8 the lights go out. Repeat the opening pattern on beats one and three. The lights return for each change.",
+  "finish": "Check your memory score below. Try for eight out of eight twice in a row before turning off the count.",
+  "steps": [
+    {
+      "mode": "piano",
+      "track": 0,
+      "bars": 12,
+      "beatSeconds": 0.8,
+      "beatsPerNote": 2,
+      "text": "Remember how the first two bars feel. Keep that motion going when the lights fade. Listen for the count and let each note ring for two beats.",
+      "tempo": 66,
+      "memoryBars": [
+        3,
+        4,
+        7,
+        8
+      ]
+    }
+  ]
+}
