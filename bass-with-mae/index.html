@@ -67,14 +67,21 @@ details{font:1.22cqw/1.45 Georgia;max-width:21cqw}summary{cursor:pointer}details
 #meter .lit{background:#fcce81;color:#341c0b;box-shadow:0 0 12px #e9a34688}
 #pin{pointer-events:none;position:absolute;transform:translate(-50%,-50%);background:#ffda8e;border-radius:50%;padding:.5em;color:#321c07;box-shadow:0 0 15px orange}
 @media(max-aspect-ratio:1/1){#course{font-size:3.6cqw}#mae figure{height:32cqw}#mae{right:1%;width:45%}}
+#pin.open{font:bold max(13px,2cqw) Arial;padding:.35em;z-index:2}
+#pin.prepare{background:#9ce1ce;box-shadow:0 0 14px #78dbcc}
+#pin.ring{background:#eee3ce;opacity:.72;box-shadow:none}
+#pin.pluck{outline:3px solid white;box-shadow:0 0 22px gold}
+#countChoice{font:inherit;color:#ffdf9e}
+#countChoice input{accent-color:#ffce80}
+@media(max-aspect-ratio:1/1){#mae{max-height:62%;width:42%}#mae figure{height:20cqw}}
 </style><span id="pin" hidden></span><div id="mae"><figure><figcaption>Mae Ellis</figcaption></figure><article>
 <select id="course" aria-label="Choose lesson"></select>
 <nav id="lessonNav" aria-label="Lesson navigation">
 <button id="prevLesson" disabled>← Previous</button>
 <button id="nextLesson" disabled>Next lesson →</button>
 </nav>
-<small id="topic"></small><p id="say"></p><strong id="tip" aria-live="polite"></strong><div id="meter"></div><button id="action"></button> <button id="speak"></button><button id="leave">Free play</button>
+<small id="topic"></small><p id="say"></p><strong id="tip" aria-live="polite"></strong><label id="countChoice" hidden><input type="checkbox" id="countVoice" checked> Count 1–4 instead of note calls</label><div id="meter"></div><button id="action"></button> <button id="speak"></button><button id="leave">Free play</button>
 </article></div>
 </main>
 <audio loop></audio>
-<script src="player.js"></script><script src="coach.js?v=nav1"></script></html>
+<script src="player.js"></script><script src="coach.js?v=practice2"></script></html>
