@@ -31,6 +31,7 @@ function mute(s){
  v.g.gain.setTargetAtTime(.0001,ctx.currentTime,.023);v.src.stop(ctx.currentTime+.14);voices[s]=null
 }
 function pluck(s,n,power=1){
+ if(window.tuneString){window.tuneString(s);return}
  setup();mute(s)
  const src=ctx.createBufferSource(),g=ctx.createGain(),now=ctx.currentTime
  src.buffer=sample(28+5*s+n,s);src.detune.setValueAtTime(14+Math.random()*4,now);src.detune.setTargetAtTime(Math.random()*2-1,now,.035)
